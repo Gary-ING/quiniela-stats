@@ -1,0 +1,18 @@
+{
+  "partidos": [
+    {
+      "nombrePartido": "Partido 1: Brick FC vs Minifig Utd",
+      "equipoLocal": "Brick FC",
+      "equipoVisita": "Minifig Utd",
+      "estadisticas": "Posesión 64%, 14 tiros al arco, 4 victorias seguidas en casa, defensa sin goles recibidos.",
+      "probabilidadLocal": 75
+    },
+    {
+      "nombrePartido": "Partido 2: Real Construcción vs Atlético Bloque",
+      "equipoLocal": "Real Construcción",
+      "equipoVisita": "Atlético Bloque",
+      "estadisticas": "Local con 2 lesionados clave; Visita invicta en 5 jornadas con 2.8 goles por encuentro.",
+      "probabilidadLocal": 28
+    }
+  ]
+}
