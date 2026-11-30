@@ -1,24 +1,139 @@
-{
-  "equipos": [
-    {
-      "nombreEquipo": "Brick FC",
-      "ultimosCinco": [
-        { "rival": "Minifig Utd", "resultado": "Ganó" },
-        { "rival": "Real Construcción", "resultado": "Ganó" },
-        { "rival": "Atlético Bloque", "resultado": "Empató" },
-        { "rival": "Deportivo Pieza", "resultado": "Ganó" },
-        { "rival": "Club Ensamble", "resultado": "Perdió" }
-      ]
-    },
-    {
-      "nombreEquipo": "Minifig Utd",
-      "ultimosCinco": [
-        { "rival": "Brick FC", "resultado": "Perdió" },
-        { "rival": "Club Ensamble", "resultado": "Ganó" },
-        { "rival": "Deportivo Pieza", "resultado": "Ganó" },
-        { "rival": "Real Construcción", "resultado": "Perdió" },
-        { "rival": "Atlético Bloque", "resultado": "Ganó" }
-      ]
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Estadísticas Quiniela</title>
+  <style>
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      background-color: #0f172a;
+      color: #f8fafc;
+      margin: 0;
+      padding: 24px 16px;
     }
-  ]
-}
+    .container {
+      max-width: 820px;
+      margin: 0 auto;
+    }
+    h1 {
+      color: #38bdf8;
+      text-align: center;
+      margin-bottom: 24px;
+      font-size: 1.8rem;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 16px;
+    }
+    .card {
+      background-color: #1e293b;
+      border: 1px solid #334155;
+      border-radius: 12px;
+      padding: 20px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+    }
+    .team-header {
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: #f1f5f9;
+      margin: 0 0 14px 0;
+      padding-bottom: 10px;
+      border-bottom: 1px solid #334155;
+    }
+    .subtitle {
+      font-size: 0.85rem;
+      color: #94a3b8;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 10px;
+    }
+    .match-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+    .match-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 8px 10px;
+      margin-bottom: 6px;
+      background-color: #0f172a;
+      border-radius: 8px;
+      font-size: 0.95rem;
+    }
+    .badge {
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
+    .gano { background-color: rgba(34, 197, 94, 0.2); color: #4ade80; border: 1px solid #22c55e; }
+    .empato { background-color: rgba(234, 179, 8, 0.2); color: #facc15; border: 1px solid #eab308; }
+    .perdio { background-color: rgba(239, 68, 68, 0.2); color: #f87171; border: 1px solid #ef4444; }
+    .error { color: #f87171; background: #1e293b; padding: 16px; border-radius: 8px; border: 1px solid #ef4444; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Estadísticas de Equipos - Quiniela</h1>
+    <div id="contenedor" class="grid">Cargando estadísticas...</div>
+  </div>
+
+  <script>
+    function obtenerClaseResultado(resultado) {
+      if (!resultado) return "perdio";
+      const texto = String(resultado).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+      if (texto.includes("gano")) return "gano";
+      if (texto.includes("empato")) return "empato";
+      return "perdio";
+    }
+
+    async function cargarEstadisticas() {
+      const contenedor = document.getElementById('contenedor');
+      try {
+        const res = await fetch('estadisticas.json?t=' + Date.now());
+        if (!res.ok) {
+          throw new Error('HTTP ' + res.status + ' al buscar estadisticas.json');
+        }
+        const data = await res.json();
+        contenedor.innerHTML = '';
+
+        const equipos = data.equipos || [];
+        if (equipos.length === 0) {
+          contenedor.innerHTML = '<div class="error">El JSON cargó bien, pero no contiene la lista "equipos".</div>';
+          return;
+        }
+
+        equipos.forEach(equipo => {
+          const card = document.createElement('div');
+          card.className = 'card';
+
+          const partidosHTML = (equipo.ultimosCinco || []).map(partido => {
+            const clase = obtenerClaseResultado(partido.resultado);
+            return `
+              <li class="match-item">
+                <span>vs <strong>${partido.rival || 'Rival'}</strong></span>
+                <span class="badge ${clase}">${partido.resultado || '-'}</span>
+              </li>
+            `;
+          }).join('');
+
+          card.innerHTML = `
+            <h2 class="team-header">${equipo.nombreEquipo || 'Equipo'}</h2>
+            <div class="subtitle">Últimos 5 partidos</div>
+            <ul class="match-list">${partidosHTML}</ul>
+          `;
+          contenedor.appendChild(card);
+        });
+      } catch (err) {
+        contenedor.innerHTML = `<div class="error"><strong>Detalle del error:</strong> ${err.message}</div>`;
+      }
+    }
+
+    cargarEstadisticas();
+  </script>
+</body>
+</html>
