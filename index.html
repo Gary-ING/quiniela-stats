@@ -89,10 +89,9 @@
       return "perdio";
     }
 
-    // Lee el archivo stats.json de tu repositorio
     fetch('./estadisticas.json?t=' + Date.now())
       .then(res => {
-        if (!res.ok) throw new Error('No se encontró stats.json');
+        if (!res.ok) throw new Error('No se encontró estadisticas.json');
         return res.json();
       })
       .then(data => {
@@ -106,24 +105,4 @@
           const partidosHTML = (equipo.ultimosCinco || []).map(partido => {
             const clase = obtenerClaseResultado(partido.resultado);
             return `
-              <li class="match-item">
-                <span>vs <strong>${partido.rival}</strong></span>
-                <span class="badge ${clase}">${partido.resultado}</span>
-              </li>
-            `;
-          }).join('');
-
-          card.innerHTML = `
-            <h2 class="team-header">${equipo.nombreEquipo}</h2>
-            <div class="subtitle">Últimos 5 partidos</div>
-            <ul class="match-list">${partidosHTML}</ul>
-          `;
-          contenedor.appendChild(card);
-        });
-      })
-      .catch(err => {
-        document.getElementById('contenedor').innerText = 'Error: ' + err.message;
-      });
-  </script>
-</body>
-</html>
+              <li
