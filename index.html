@@ -90,7 +90,7 @@
     }
 
     // Lee el archivo stats.json de tu repositorio
-    fetch('./stats.json?t=' + Date.now())
+    fetch('./estadisticas.json?t=' + Date.now())
       .then(res => {
         if (!res.ok) throw new Error('No se encontró stats.json');
         return res.json();
