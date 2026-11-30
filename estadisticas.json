@@ -1,18 +1,24 @@
 {
-  "partidos": [
+  "equipos": [
     {
-      "nombrePartido": "Partido 1: Brick FC vs Minifig Utd",
-      "equipoLocal": "Brick FC",
-      "equipoVisita": "Minifig Utd",
-      "estadisticas": "Posesión 64%, 14 tiros al arco, 4 victorias seguidas en casa, defensa sin goles recibidos.",
-      "probabilidadLocal": 75
+      "nombreEquipo": "Brick FC",
+      "ultimosCinco": [
+        { "rival": "Minifig Utd", "resultado": "Ganó" },
+        { "rival": "Real Construcción", "resultado": "Ganó" },
+        { "rival": "Atlético Bloque", "resultado": "Empató" },
+        { "rival": "Deportivo Pieza", "resultado": "Ganó" },
+        { "rival": "Club Ensamble", "resultado": "Perdió" }
+      ]
     },
     {
-      "nombrePartido": "Partido 2: Real Construcción vs Atlético Bloque",
-      "equipoLocal": "Real Construcción",
-      "equipoVisita": "Atlético Bloque",
-      "estadisticas": "Local con 2 lesionados clave; Visita invicta en 5 jornadas con 2.8 goles por encuentro.",
-      "probabilidadLocal": 28
+      "nombreEquipo": "Minifig Utd",
+      "ultimosCinco": [
+        { "rival": "Brick FC", "resultado": "Perdió" },
+        { "rival": "Club Ensamble", "resultado": "Ganó" },
+        { "rival": "Deportivo Pieza", "resultado": "Ganó" },
+        { "rival": "Real Construcción", "resultado": "Perdió" },
+        { "rival": "Atlético Bloque", "resultado": "Ganó" }
+      ]
     }
   ]
 }
