@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Estadísticas Quiniela</title>
+  <style>
+    body { font-family: system-ui, sans-serif; background: #121212; color: #f5f5f5; padding: 20px; max-width: 800px; margin: auto; }
+    .card { background: #1e1e1e; border-radius: 8px; padding: 16px; margin-bottom: 12px; border: 1px solid #333; }
+    h1 { color: #4ade80; }
+    strong { color: #93c5fd; }
+  </style>
+</head>
+<body>
+  <h1>Estadísticas de la Quiniela</h1>
+  <div id="contenedor">Cargando datos...</div>
+
+  <script>
+    fetch('./stats.json?t=' + Date.now())
+      .then(res => res.json())
+      .then(data => {
+        const contenedor = document.getElementById('contenedor');
+        contenedor.innerHTML = '';
+
+        const items = Array.isArray(data) ? data : [data];
+        items.forEach(item => {
+          const card = document.createElement('div');
+          card.className = 'card';
+          card.innerHTML = Object.entries(item)
+            .map(([clave, valor]) => `<strong>${clave}:</strong> ${typeof valor === 'object' ? JSON.stringify(valor) : valor}`)
+            .join('<br>');
+          contenedor.appendChild(card);
+        });
+      })
+      .catch(err => {
+        document.getElementById('contenedor').innerText = 'Error al leer el JSON: ' + err;
+      });
+  </script>
+</body>
+</html>
